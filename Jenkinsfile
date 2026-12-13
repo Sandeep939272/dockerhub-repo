@@ -13,7 +13,7 @@ pipeline {
                 )]) {
                     bat '''
                         @echo off
-                        echo %DOCKERHUB_TOKEN%| docker login --username %DOCKERHUB_USERNAME% --password-stdin
+                        powershell -NoProfile -NonInteractive -Command "$env:DOCKERHUB_TOKEN | docker login --username $env:DOCKERHUB_USERNAME --password-stdin"
                     '''
                 }
             }
